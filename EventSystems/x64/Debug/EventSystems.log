@@ -1,0 +1,10 @@
+﻿  EventSystems.cpp
+C:\Users\n.morgan\OneDrive - University of Wales Trinity Saint David\Desktop\Graphics\EventSystems\EventSystems\LootManager.h(64,23): warning C4244: 'argument': conversion from 'time_t' to 'unsigned int', possible loss of data
+  (compiling source file 'EventSystems.cpp')
+  
+C:\Users\n.morgan\OneDrive - University of Wales Trinity Saint David\Desktop\Graphics\EventSystems\EventSystems\ExperienceManager.h(16,13): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+  (compiling source file 'EventSystems.cpp')
+  
+  EventSystems.vcxproj -> C:\Users\n.morgan\OneDrive - University of Wales Trinity Saint David\Desktop\Graphics\EventSystems\x64\Debug\EventSystems.exe
+  'pwsh.exe' is not recognized as an internal or external command,
+  operable program or batch file.
