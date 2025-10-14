@@ -61,26 +61,42 @@ int main()
     // Continue whilst hero is alive and enemies remain
     while (!hero->healthCheck() && !enemies.empty())
     {
+        std::cout << "\n--- New Round: " << enemies.size() << " enemies remaining ---" << std::endl;
+
         for (size_t i = 0; i < enemies.size(); )
         {
+            std::cout << "\nHero vs " << enemies[i].getName() << std::endl;
+
+            // Determine who attacks first
             int who = coinFlip(rng);
-            std::cout << who << std::endl;
 
             if (who == 1)
             {
+                std::cout << "Enemy attacks first!" << std::endl;
                 hero->takeDamage(enemies[i].getStrength());
-                enemies[i].takeDamage(hero->getStrength());
+
+                // If hero survives, counter-attack
+                if (!hero->healthCheck())
+                {
+                    enemies[i].takeDamage(hero->getStrength());
+                }
             }
             else
             {
+                std::cout << "Hero attacks first!" << std::endl;
                 enemies[i].takeDamage(hero->getStrength());
-                hero->takeDamage(enemies[i].getStrength());
+
+                // If enemy survives, counter-attack
+                if (!enemies[i].healthCheck())
+                {
+                    hero->takeDamage(enemies[i].getStrength());
+                }
             }
 
             // Check if enemy was defeated
             if (enemies[i].healthCheck())
             {
-                std::cout << "An enemy has been defeated, everyone liked that! The defeated enemy: " << std::endl;
+                std::cout << "\nAn enemy has been defeated, everyone liked that! The defeated enemy: " << std::endl;
                 enemies[i].info();
 
                 // Dispatch event before removing enemy
@@ -89,18 +105,19 @@ int main()
                 );
                 eventManager->DispatchEvent(event.get());
 
-                // Remove defeated enemy
+                // Remove defeated enemy (don't increment i)
                 enemies.erase(enemies.begin() + i);
             }
             else
             {
+                // Enemy survived, move to next enemy
                 ++i;
             }
 
             // Check if hero was defeated
             if (hero->healthCheck())
             {
-                std::cout << "Our mighty hero, has fallen!" << std::endl;
+                std::cout << "\nOur mighty hero has fallen!" << std::endl;
                 break;
             }
         }
